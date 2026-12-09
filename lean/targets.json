@@ -24,6 +24,30 @@
           "value": "八维情形若存在，512 个带指标的向量可按两种方式排列成八组 SIC 和 64 组正交归一基。这一问题考察论文在同一维数中枚举 Weyl–Heisenberg 基准向量后留下的特例。"
         }
       },
+      "review": {
+        "boundary_cases": "All diagonal and off-diagonal overlap and Gram cases are included. The zero Pauli label acts as the identity, and every one of the 64 labels is included. The constants evaluate to 1 and 1/9 for the SIC condition.",
+        "correspondence": {
+          "conclusion": "The Lean proposition existentially quantifies a family of eight fiducials and requires both compound conditions. Its positive proof establishes a SIC-compound formed with this common Pauli labelling.",
+          "correspondence": "The frozen formulas specialize Eq. (1) to d=8 and translate Property II into identity Gram matrices. The common Pauli representation is spelled out, and a positive construction in this scope answers the exceptional question.",
+          "definitions": "The frozen manuscript uses the archive’s explicit three-qubit Pauli representation. Fin 8 × Fin 8 gives its 64 labels, Fin 8 → ℂ gives the complex coordinate space and the star-dot expression gives the stated Hermitian inner product.",
+          "hypotheses": "The common Pauli action is fixed across all eight fiducials. Both the within-orbit overlap and common-label Gram equalities must hold for every relevant index, with the indicated Kronecker deltas.",
+          "reviewer": "site-review-sYLq-SbYte__YSUg9CGB6HucVlKYHrydCZqIbfzLi3U",
+          "scope": "The target is explicitly the shared three-qubit Pauli orbit formulation in dimension eight. An existence proof is sufficient for the paper’s question. The source admits arbitrary compound labellings, and the archive records separate Clifford-equivalence evidence concerning the standard Hoggar orbit.",
+          "source_statement": "Page 3 left column, On existence in d = 5, 6, 7, 8, ends with the open question about exceptional non-Weyl–Heisenberg SICs. Page 1 Eq. (1) and Properties I–II give the defining conditions."
+        },
+        "dependencies": "The target imports Mathlib alone and defines its parity sign, Pauli action and SIC predicate explicitly. The archived result at the fixed TrureTuring revision uses the same Pauli and overlap conditions. Pinned elaboration and proof admission are performed by the service and repository CI.",
+        "domains": "All vector coordinates and fiducial indices range over Fin 8. The pair of Fin 8 indices identifies two binary triples. Vector values and Gram entries are complex, while the squared overlap is real.",
+        "evidence": {
+          "audit_sha256": "87ba5b4c0550a7e7b145b4ff5d40a62e25b25b6b13150aa7fef0de8840dd4bac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "872677f95e57dd9f4040a365ba27fa4ebbcb7ed0bff58f3a7e2678435a7d902a"
+        },
+        "nonvacuity": "The domains have sizes eight and sixty-four. The unit and orthogonality requirements force nonzero vectors and distinct rays within each SIC. The upstream fixed result constructs witnesses satisfying both conjuncts.",
+        "preparer": "site-publication-fe33db849e3e9d5b1b964611db7a900fe3411e16",
+        "reviewer": "site-review-sYLq-SbYte__YSUg9CGB6HucVlKYHrydCZqIbfzLi3U",
+        "source_sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78",
+        "target_digest": "d6592fb0b6bd899366f5d15b5f66a2eb8010f30168a306690b69b06fa303ecc9"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -37,7 +61,7 @@
         "revision": "fe33db849e3e9d5b1b964611db7a900fe3411e16",
         "sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6592fb0b6bd899366f5d15b5f66a2eb8010f30168a306690b69b06fa303ecc9"
     }
   }
