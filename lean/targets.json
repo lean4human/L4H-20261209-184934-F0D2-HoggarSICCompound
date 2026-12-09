@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184934-F0D2-HoggarSICCompound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can eight Hoggar symmetric informationally complete sets (SICs) form a SIC-compound in $\\mathbb{C}^8$? Use the common three-qubit Pauli action $D_j$ and the Pauli label set $J=\\mathbb{F}_2^3\\times\\mathbb{F}_2^3$. Seek eight fiducial vectors $f_0,\\ldots,f_7\\in\\mathbb{C}^8$ and put $\\psi_{jk}=D_j f_k$.\n\nFor every $k\\in\\{0,\\ldots,7\\}$ and all $j,\\ell\\in J$, the $k$th orbit satisfies the SIC overlap identity\n\n$$\n|\\langle\\psi_{jk},\\psi_{\\ell k}\\rangle|^2=\\frac{8\\delta_{j\\ell}+1}{9}.\n$$\n\nFor every $j\\in J$ and all $k,m\\in\\{0,\\ldots,7\\}$, the vectors with the common label $j$ satisfy\n\n$$\n\\langle\\psi_{jk},\\psi_{jm}\\rangle=\\delta_{km}.\n$$\n\nThus for each $j$ these eight vectors form an orthonormal basis.",
+          "title": "Existence of a SIC-compound of Hoggar symmetric informationally complete sets in dimension eight",
+          "value": "Existence in dimension eight would give 512 indexed vectors arranged into eight SICs and 64 orthonormal bases. It tests whether the exceptional SICs support a compound in the dimension where the paper searched the Weyl–Heisenberg family."
+        },
+        "zh": {
+          "statement": "八组 Hoggar 对称信息完备集（SIC）能否在 $\\mathbb{C}^8$ 中组成一个 SIC 复合体？取共同的三量子比特 Pauli 作用 $D_j$，其标签集为 $J=\\mathbb{F}_2^3\\times\\mathbb{F}_2^3$。求八个基准向量 $f_0,\\ldots,f_7\\in\\mathbb{C}^8$，并记 $\\psi_{jk}=D_j f_k$。\n\n对每个 $k\\in\\{0,\\ldots,7\\}$ 以及所有 $j,\\ell\\in J$，第 $k$ 条轨道满足 SIC 重叠恒等式\n\n$$\n|\\langle\\psi_{jk},\\psi_{\\ell k}\\rangle|^2=\\frac{8\\delta_{j\\ell}+1}{9}.\n$$\n\n对每个 $j\\in J$ 以及所有 $k,m\\in\\{0,\\ldots,7\\}$，具有共同标签 $j$ 的向量满足\n\n$$\n\\langle\\psi_{jk},\\psi_{jm}\\rangle=\\delta_{km}.\n$$\n\n因此每个 $j$ 所对应的八个向量构成一组正交归一基。",
+          "title": "八维 Hoggar 对称信息完备集复合体的存在性",
+          "value": "八维情形若存在，512 个带指标的向量可按两种方式排列成八组 SIC 和 64 组正交归一基。这一问题考察论文在同一维数中枚举 Weyl–Heisenberg 基准向量后留下的特例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Ingemar Bengtsson",
+          "Nicolas Gisin",
+          "Joseph M. Renes"
+        ],
+        "locator": "arXiv:2007.01007v1, p. 3, left column, “On existence in d = 5, 6, 7, 8,” final sentences of the paragraph citing [3, 51, 52]. The overlap identity and the two compound conditions are on p. 1, Eq. (1) and Properties I–II.",
+        "path": "README.md",
+        "prior_credit": "Tavakoli, Bengtsson, Gisin, and Renes introduced SIC-compounds and asked about the exceptional eight-dimensional SICs. Their numerical search in dimension eight uses Weyl–Heisenberg fiducials.",
+        "revision": "fe33db849e3e9d5b1b964611db7a900fe3411e16",
+        "sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78"
+      },
+      "state": "preparing",
+      "target_digest": "d6592fb0b6bd899366f5d15b5f66a2eb8010f30168a306690b69b06fa303ecc9"
+    }
+  }
 }
