@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both indexing types are nonempty and have the exact required sizes, eight and sixty-four. The indices are zero-based rather than the paper’s one-based finite intervals.",
+      "clause": "existence-and-labels",
+      "conclusion": "The proposition asserts the existence of a family meeting both compound properties, so a proof of this proposition supplies the requested positive example in the exceptional dimension.",
+      "definitions": "The space Fin 8 → ℂ is the computational-coordinate model of ℂ⁸. The two factors of the label set are the binary shift and phase triples, each with eight possibilities.",
+      "dependencies": "The frozen target imports Mathlib for finite types, complex arithmetic and vector operations. The common orbit construction is defined concretely in this file.",
+      "hypotheses": "The frozen question specifies the common three-qubit Pauli action for all eight fiducials. Its two conjunctions impose the paper’s SIC and basis conditions on the resulting indexed family.",
+      "nonvacuity": "The existential family has to satisfy both conditions for all indices. Equal-index cases require norm one, excluding a zero family, and distinct basis indices impose orthogonality.",
+      "quantifiers": "The question is existential over one family f of eight fiducial vectors. The indices k range over Fin 8 and each orbit is indexed by all pairs in Fin 8 × Fin 8.",
+      "scope_and_credit": "Tavakoli, Bengtsson, Gisin and Renes ask the exceptional-SIC question on page 3 of arXiv:2007.01007v1. The archived formulation specifies a constructive common Pauli labelling sufficient for a positive answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 the operator is diagonal in the computational basis, at z=0 it is a pure shift and at x=z=0 it is the identity. All other labels still permute eight coordinates with signs.",
+      "clause": "pauli-action",
+      "conclusion": "The displayed formula for D_j u at b is exactly the shift-coordinate value times the specified real sign in the complex vector space, as encoded by the frozen definitions.",
+      "definitions": "hoggarCompoundBitSign takes the parity of the sum of the products of the three binary digits. hoggarCompoundPauli evaluates u at b XOR x and multiplies by the sign computed at that coordinate.",
+      "dependencies": "Fin 8 XOR, natural-number division and remainder, GaussianInt and GaussianInt.toComplex are the relevant Mathlib operations; no additional analytic premise is required.",
+      "hypotheses": "The frozen assumptions choose this concrete Pauli representative up to scalar phase. The chosen binary indices use the three low bits of each Fin 8 value.",
+      "nonvacuity": "Every label acts on the full space by a signed permutation, preserving norms and inner products. The definition is total on finite binary triples.",
+      "quantifiers": "The operator is defined for every pair x,z of Fin 8, every vector u of type Fin 8 → ℂ and every computational coordinate b of Fin 8.",
+      "scope_and_credit": "The Pauli formula follows the fixed problem archive and the upstream action at lines 20–25. The paper gives the exceptional dimension question and its general SIC-compound conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal vectors the inner product is a nonnegative real squared norm, while for distinct indices the deltas vanish. The zero bit triple has even parity.",
+      "clause": "inner-product-and-parity",
+      "conclusion": "The given notation determines both the squared overlap in the SIC condition and the complex Gram entries in the basis condition; their Lean operations implement those meanings.",
+      "definitions": "Pointwise star of the first vector followed by dot product is the stated Hermitian inner product. The equality-dependent if expressions implement the indicated Kronecker deltas.",
+      "dependencies": "Mathlib provides star on complex-valued functions, the finite dot product and Complex.normSq. The target explicitly defines parity and uses equality tests on finite indices.",
+      "hypotheses": "The binary dot product is the sum of products modulo two, XOR is componentwise addition modulo two, and the inner product convention conjugates its first operand.",
+      "nonvacuity": "The inner product is defined over a finite nonempty coordinate set. The diagonal constraints enforce unit vectors and therefore the chosen formulas have substantive geometric content.",
+      "quantifiers": "The inner product applies to any two vectors in Fin 8 → ℂ and sums over all eight computational coordinates. Parity applies to every binary triple appearing in a Pauli label.",
+      "scope_and_credit": "The original paper uses bra-ket inner products in Eq. (1) and orthonormal bases in Property II. The frozen assumptions spell out their coordinate convention and the archive’s Pauli notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal cases enforce unit norm via the squared norm identity, and the off-diagonal cases force distinct rays because their squared overlap is strictly below one.",
+      "clause": "sic-orbits",
+      "conclusion": "For identical labels the right-hand side is (8+1)/9=1 and for unequal labels it is 1/9. This imposes the dimension-eight SIC overlap identity on each orbit.",
+      "definitions": "hoggarCompoundIsSIC uses Complex.normSq of the Hermitian dot product, which is the squared modulus in the displayed Eq. (1) specialized to dimension eight.",
+      "dependencies": "Complex.normSq and dot product are Mathlib operations on finite complex vectors. Equality in the Pauli label type selects the Kronecker delta of the source formula.",
+      "hypotheses": "The family in this predicate is j ↦ hoggarCompoundPauli j.1 j.2 (f k). The common action is specified by the frozen assumptions rather than an arbitrary labelling.",
+      "nonvacuity": "There are sixty-four orbit labels and eight fiducial indices, so these universal conditions impose the full SIC requirement for each of eight nonempty families.",
+      "quantifiers": "For each k in Fin 8 the predicate quantifies independently over both Pauli labels j and l in Fin 8 × Fin 8. It includes all pairs within each of the eight orbits.",
+      "scope_and_credit": "This is paper page 1, Eq. (1) and Property I, with d=8, as required for the exceptional question on page 3. The fixed upstream IsSIC definition has the same quantified identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal and off-diagonal cases are included by the if expression. In particular the identity Pauli label requires the fiducials themselves to be orthonormal.",
+      "clause": "orthonormal-bases",
+      "conclusion": "When k=l the entry equals 1, and when k≠l it equals 0. Eight orthonormal vectors in ℂ⁸ form an orthonormal basis, implementing Property II in full for this family.",
+      "definitions": "Each vector is the image of f k under the very same Pauli representative indexed by j. The star-dot expression takes the Hermitian inner product of two such images.",
+      "dependencies": "Mathlib supplies the complex vector and inner-product arithmetic. The basis interpretation follows from the finite dimension of the coordinate space and the identity Gram matrix.",
+      "hypotheses": "The target requires eight vectors in the eight-dimensional complex space for each j. Pairwise Gram entries are exactly those of the identity matrix.",
+      "nonvacuity": "Fin 8 × Fin 8 gives sixty-four actual labels and the eight vectors cannot collapse or be zero. The full conjunction enforces the two simultaneous partitions of the indexed vectors.",
+      "quantifiers": "For every common Pauli label j and every pair of independent indices k,l in Fin 8, the target requires the specified Gram matrix entry. This covers all sixty-four bases.",
+      "scope_and_credit": "The basis obligation is Property II on page 1 of the four authors’ paper. The fixed result refutes nonexistence of exactly these common-Pauli conditions, a positive existence result for the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "872677f95e57dd9f4040a365ba27fa4ebbcb7ed0bff58f3a7e2678435a7d902a",
+  "repository": "lean4human/L4H-20261209-184934-F0D2-HoggarSICCompound",
+  "reviewer_operation": "site-review-sYLq-SbYte__YSUg9CGB6HucVlKYHrydCZqIbfzLi3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen question and assumptions cover the eight-dimensional vector space, the 64 common Pauli labels, the eight existential fiducials, the explicit parity action and inner product convention, all within-orbit squared overlaps and all common-label Gram entries. These are precisely the five anchored obligations in the frozen manuscript. Paper page 1 Eq. (1) and Properties I–II supply the two compound requirements, while page 3 leaves the exceptional SIC existence question open. The fixed target uses the explicitly stated constructive shared-Pauli formulation, which supplies a positive answer to that question.",
+  "source_digest": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78",
+  "target_id": "proposition"
+}

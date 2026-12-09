@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can eight Hoggar symmetric informationally complete sets (SICs) form a SIC-compound in $\\mathbb{C}^8$? Use the common three-qubit Pauli action $D_j$ and the Pauli label set $J=\\mathbb{F}_2^3\\times\\mathbb{F}_2^3$. Seek eight fiducial vectors $f_0,\\ldots,f_7\\in\\mathbb{C}^8$ and put $\\psi_{jk}=D_j f_k$.",
+      "id": "existence-and-labels",
+      "lean_fragment": "∃ f : Fin 8 → Fin 8 → ℂ,\n    (∀ k, hoggarCompoundIsSIC (fun j => hoggarCompoundPauli j.1 j.2 (f k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the computational basis by $b\\in\\mathbb{F}_2^3$. For $j=(x,z)\\in J$, use the Pauli representative\n\n$$\n(D_j u)(b)=(-1)^{z\\cdot(b\\oplus x)}u(b\\oplus x).\n$$",
+      "id": "pauli-action",
+      "lean_fragment": "/-- The parity sign of the dot product of the three binary coordinates. -/\nprivate def hoggarCompoundBitSign (z b : ℕ) : GaussianInt :=\n  if (z % 2 * (b % 2) + z / 2 % 2 * (b / 2 % 2) + z / 4 % 2 * (b / 4 % 2)) % 2 = 0 then\n    1\n  else\n    -1\n\n/-- Three-qubit Pauli action in the computational basis, up to scalar phase. -/\nnoncomputable def hoggarCompoundPauli (x z : Fin 8) (u : Fin 8 → ℂ) (b : Fin 8) : ℂ :=\n  GaussianInt.toComplex (hoggarCompoundBitSign z.val (b ^^^ x).val) * u (b ^^^ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\oplus$ is bitwise XOR, $z\\cdot c$ is the binary dot product, and $\\delta$ denotes the Kronecker delta. The inner product is $\\langle u,v\\rangle=\\sum_b \\overline{u(b)}v(b)$. In this formulation the eight SICs are the orbits of the fiducials under this three-qubit Pauli action.",
+      "id": "inner-product-and-parity",
+      "lean_fragment": "Complex.normSq (star (φ j) ⬝ᵥ φ l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\in\\{0,\\ldots,7\\}$ and all $j,\\ell\\in J$, the $k$th orbit satisfies the SIC overlap identity\n\n$$\n|\\langle\\psi_{jk},\\psi_{\\ell k}\\rangle|^2=\\frac{8\\delta_{j\\ell}+1}{9}.\n$$",
+      "id": "sic-orbits",
+      "lean_fragment": "def hoggarCompoundIsSIC (φ : (Fin 8 × Fin 8) → Fin 8 → ℂ) : Prop :=\n  ∀ j l, Complex.normSq (star (φ j) ⬝ᵥ φ l) =\n    (8 * (if j = l then 1 else 0) + 1) / 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $j\\in J$ and all $k,m\\in\\{0,\\ldots,7\\}$, the vectors with the common label $j$ satisfy\n\n$$\n\\langle\\psi_{jk},\\psi_{jm}\\rangle=\\delta_{km}.\n$$\n\nThus for each $j$ these eight vectors form an orthonormal basis.",
+      "id": "orthonormal-bases",
+      "lean_fragment": "(∀ j : Fin 8 × Fin 8, ∀ k l,\n      star (hoggarCompoundPauli j.1 j.2 (f k)) ⬝ᵥ hoggarCompoundPauli j.1 j.2 (f l) =\n        if k = l then 1 else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe33db849e3e9d5b1b964611db7a900fe3411e16",
+  "reading": {
+    "en": {
+      "contribution": "Specify eight fiducials in ℂ⁸, their common three-qubit Pauli orbits and the complete squared-overlap and orthonormality conditions. A positive example gives an exceptional dimension-eight SIC-compound.",
+      "credit": "Armin Tavakoli, Ingemar Bengtsson, Nicolas Gisin and Joseph M. Renes introduced the compound conditions and posed the exceptional dimension-eight question in arXiv:2007.01007v1, 2 July 2020. The archived TrureTuring result supplies a subsequent formal existence construction at its fixed revision.",
+      "motivation": "The paper introduces SIC-compounds as d SICs that can simultaneously be arranged into d² orthonormal bases. Its dimension-eight Weyl–Heisenberg enumeration leaves the exceptional SIC question open.",
+      "statement": "Can eight Hoggar symmetric informationally complete sets (SICs) form a SIC-compound in $\\mathbb{C}^8$? Use the common three-qubit Pauli action $D_j$ and the Pauli label set $J=\\mathbb{F}_2^3\\times\\mathbb{F}_2^3$. Seek eight fiducial vectors $f_0,\\ldots,f_7\\in\\mathbb{C}^8$ and put $\\psi_{jk}=D_j f_k$.\n\nFor every $k\\in\\{0,\\ldots,7\\}$ and all $j,\\ell\\in J$, the $k$th orbit satisfies the SIC overlap identity\n\n$$\n|\\langle\\psi_{jk},\\psi_{\\ell k}\\rangle|^2=\\frac{8\\delta_{j\\ell}+1}{9}.\n$$\n\nFor every $j\\in J$ and all $k,m\\in\\{0,\\ldots,7\\}$, the vectors with the common label $j$ satisfy\n\n$$\n\\langle\\psi_{jk},\\psi_{jm}\\rangle=\\delta_{km}.\n$$\n\nThus for each $j$ these eight vectors form an orthonormal basis.",
+      "title": "Existence of a SIC-compound of Hoggar symmetric informationally complete sets in dimension eight"
+    },
+    "zh": {
+      "contribution": "采用共同三量子比特 Pauli 作用刻画八个基准向量的轨道，同时要求每条轨道满足 SIC 平方重叠等式、每个共同标签对应八个正交归一向量，构成八维例外 SIC 复合体的存在命题。",
+      "credit": "Armin Tavakoli、Ingemar Bengtsson、Nicolas Gisin 与 Joseph M. Renes 在 2020 年 7 月 2 日的 arXiv:2007.01007v1 中定义复合体并提出八维例外情形。TrureTuring 固定声明提供后续形式化存在性解答。",
+      "motivation": "论文提出 SIC 复合体，将 d³ 个带指标的量子态同时排列为 d 组 SIC 和 d² 组正交归一基。八维 Weyl–Heisenberg 枚举之后，作者明确留下例外 SIC 的存在性问题。",
+      "statement": "八组 Hoggar 对称信息完备集（SIC）能否在 $\\mathbb{C}^8$ 中组成一个 SIC 复合体？取共同的三量子比特 Pauli 作用 $D_j$，其标签集为 $J=\\mathbb{F}_2^3\\times\\mathbb{F}_2^3$。求八个基准向量 $f_0,\\ldots,f_7\\in\\mathbb{C}^8$，并记 $\\psi_{jk}=D_j f_k$。\n\n对每个 $k\\in\\{0,\\ldots,7\\}$ 以及所有 $j,\\ell\\in J$，第 $k$ 条轨道满足 SIC 重叠恒等式\n\n$$\n|\\langle\\psi_{jk},\\psi_{\\ell k}\\rangle|^2=\\frac{8\\delta_{j\\ell}+1}{9}.\n$$\n\n对每个 $j\\in J$ 以及所有 $k,m\\in\\{0,\\ldots,7\\}$，具有共同标签 $j$ 的向量满足\n\n$$\n\\langle\\psi_{jk},\\psi_{jm}\\rangle=\\delta_{km}.\n$$\n\n因此每个 $j$ 所对应的八个向量构成一组正交归一基。",
+      "title": "八维 Hoggar 对称信息完备集复合体的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184934-F0D2-HoggarSICCompound",
+  "review_scope": {
+    "boundary_cases": "All diagonal and off-diagonal overlap and Gram cases are included. The zero Pauli label acts as the identity, and every one of the 64 labels is included. The constants evaluate to 1 and 1/9 for the SIC condition.",
+    "correspondence": {
+      "conclusion": "The Lean proposition existentially quantifies a family of eight fiducials and requires both compound conditions. Its positive proof establishes a SIC-compound formed with this common Pauli labelling.",
+      "correspondence": "The frozen formulas specialize Eq. (1) to d=8 and translate Property II into identity Gram matrices. The common Pauli representation is spelled out, and a positive construction in this scope answers the exceptional question.",
+      "definitions": "The frozen manuscript uses the archive’s explicit three-qubit Pauli representation. Fin 8 × Fin 8 gives its 64 labels, Fin 8 → ℂ gives the complex coordinate space and the star-dot expression gives the stated Hermitian inner product.",
+      "hypotheses": "The common Pauli action is fixed across all eight fiducials. Both the within-orbit overlap and common-label Gram equalities must hold for every relevant index, with the indicated Kronecker deltas.",
+      "reviewer": "site-review-sYLq-SbYte__YSUg9CGB6HucVlKYHrydCZqIbfzLi3U",
+      "scope": "The target is explicitly the shared three-qubit Pauli orbit formulation in dimension eight. An existence proof is sufficient for the paper’s question. The source admits arbitrary compound labellings, and the archive records separate Clifford-equivalence evidence concerning the standard Hoggar orbit.",
+      "source_statement": "Page 3 left column, On existence in d = 5, 6, 7, 8, ends with the open question about exceptional non-Weyl–Heisenberg SICs. Page 1 Eq. (1) and Properties I–II give the defining conditions."
+    },
+    "dependencies": "The target imports Mathlib alone and defines its parity sign, Pauli action and SIC predicate explicitly. The archived result at the fixed TrureTuring revision uses the same Pauli and overlap conditions. Pinned elaboration and proof admission are performed by the service and repository CI.",
+    "domains": "All vector coordinates and fiducial indices range over Fin 8. The pair of Fin 8 indices identifies two binary triples. Vector values and Gram entries are complex, while the squared overlap is real.",
+    "nonvacuity": "The domains have sizes eight and sixty-four. The unit and orthogonality requirements force nonzero vectors and distinct rays within each SIC. The upstream fixed result constructs witnesses satisfying both conjuncts.",
+    "preparer": "site-publication-fe33db849e3e9d5b1b964611db7a900fe3411e16",
+    "reviewer": "site-review-sYLq-SbYte__YSUg9CGB6HucVlKYHrydCZqIbfzLi3U",
+    "source_sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78",
+    "target_digest": "d6592fb0b6bd899366f5d15b5f66a2eb8010f30168a306690b69b06fa303ecc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Ingemar Bengtsson",
+      "Nicolas Gisin",
+      "Joseph M. Renes"
+    ],
+    "locator": "arXiv:2007.01007v1, p. 3, left column, “On existence in d = 5, 6, 7, 8,” final sentences of the paragraph citing [3, 51, 52]. The overlap identity and the two compound conditions are on p. 1, Eq. (1) and Properties I–II.",
+    "path": "README.md",
+    "prior_credit": "Tavakoli, Bengtsson, Gisin, and Renes introduced SIC-compounds and asked about the exceptional eight-dimensional SICs. Their numerical search in dimension eight uses Weyl–Heisenberg fiducials.",
+    "revision": "fe33db849e3e9d5b1b964611db7a900fe3411e16",
+    "sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78"
+  },
+  "source_digest": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78",
+  "sources": {
+    "README.md": {
+      "sha256": "cdad3ea462f6566c06d490976c895de6a5d5d57f39b26dcc0c45d3f4dc16fd78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The parity sign of the dot product of the three binary coordinates. -/\nprivate def hoggarCompoundBitSign (z b : ℕ) : GaussianInt :=\n  if (z % 2 * (b % 2) + z / 2 % 2 * (b / 2 % 2) + z / 4 % 2 * (b / 4 % 2)) % 2 = 0 then\n    1\n  else\n    -1\n\n/-- Three-qubit Pauli action in the computational basis, up to scalar phase. -/\nnoncomputable def hoggarCompoundPauli (x z : Fin 8) (u : Fin 8 → ℂ) (b : Fin 8) : ℂ :=\n  GaussianInt.toComplex (hoggarCompoundBitSign z.val (b ^^^ x).val) * u (b ^^^ x)\n\n/-- The SIC overlap identity of Eq. (1) in dimension eight. -/\ndef hoggarCompoundIsSIC (φ : (Fin 8 × Fin 8) → Fin 8 → ℂ) : Prop :=\n  ∀ j l, Complex.normSq (star (φ j) ⬝ᵥ φ l) =\n    (8 * (if j = l then 1 else 0) + 1) / 9\n\n/-- Eight three-qubit Pauli SICs form a compound with the common Pauli labelling. -/\ndef wishpool_target_prop : Prop :=\n  ∃ f : Fin 8 → Fin 8 → ℂ,\n    (∀ k, hoggarCompoundIsSIC (fun j => hoggarCompoundPauli j.1 j.2 (f k))) ∧\n    (∀ j : Fin 8 × Fin 8, ∀ k l,\n      star (hoggarCompoundPauli j.1 j.2 (f k)) ⬝ᵥ hoggarCompoundPauli j.1 j.2 (f l) =\n        if k = l then 1 else 0)\n",
+    "state": "preparing",
+    "target_digest": "d6592fb0b6bd899366f5d15b5f66a2eb8010f30168a306690b69b06fa303ecc9"
+  },
+  "target_id": "proposition"
+}
